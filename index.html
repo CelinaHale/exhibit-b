@@ -126,7 +126,24 @@ body:not(:has(.entrance-hero)) button:focus-visible{outline:2px solid var(--teal
 @media(max-width:720px){body:not(:has(.entrance-hero)) .desk-files{gap:6px 18px}body:not(:has(.entrance-hero)) .desk-paper{padding:0}body:not(:has(.entrance-hero)) .track-line{flex-wrap:nowrap}body:not(:has(.entrance-hero)) .thresholds{gap:25px}}
 
 </style>
-</head><body><header><strong>CJ 120 | PROJECT TWO</strong><span class="tag">Criminal justice · Interactive exhibition <span class="site-version">| Version 8.1 · Exhibition edition</span></span><button class="secondary" id="home">Restart</button></header><main id="app" aria-live="polite"></main><footer>Educational simulation · No personal data collected or transmitted · Historical records and fictional scenarios identified separately.</footer><script>
+
+<style id="visitor-beacon-styles">
+/* A quiet action cue, not another panel. */
+@keyframes visitorBeacon {0%{box-shadow:0 0 0 0 rgba(178,103,44,.55)} 75%,100%{box-shadow:0 0 0 9px rgba(178,103,44,0)}}
+.visitor-dot{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#b2672c;box-shadow:0 0 0 2px rgba(178,103,44,.2);vertical-align:middle;margin-right:9px}
+.visitor-pulse .visitor-dot,.photo-pin.visitor-pulse .pin-number{animation:visitorBeacon 2.2s ease-out infinite}
+.visitor-guide{display:flex;align-items:center;gap:0;text-align:left;max-width:100%;font:600 14px/1.5 system-ui,sans-serif!important;color:#75421d!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:10px 0!important;min-height:44px;margin:14px 0 0;cursor:pointer}
+.visitor-guide:hover .visitor-guide-label{text-decoration:underline;text-underline-offset:4px}
+body:not(:has(.entrance-hero)) .file-tab.visitor-pulse{color:#75421d!important;font-weight:650}
+.file-tab .visitor-dot{margin:0;align-self:center}
+body:not(:has(.entrance-hero)) .photo-pin{background:rgba(28,26,23,.86)!important;border:0!important;border-radius:3px!important;padding:8px 10px!important;gap:8px}
+.photo-pin .pin-number{background:#a55e27!important;color:#fff!important;border:1px solid #fff!important}
+.photo-pin .pin-copy{display:flex;flex-direction:column;gap:2px}.photo-pin .pin-copy small{font:500 10px/1.2 system-ui;color:#fff!important;letter-spacing:.02em}
+#decisionSection .visitor-guide{margin:0 0 8px}
+.entrance-copy .visitor-guide{color:#e9c39e!important}
+@media(prefers-reduced-motion:reduce){.visitor-pulse .visitor-dot,.photo-pin.visitor-pulse .pin-number{animation:none!important;box-shadow:0 0 0 3px rgba(178,103,44,.3)}}
+</style>
+</head><body><header><strong>CJ 120 | PROJECT TWO</strong><span class="tag">Criminal justice · Interactive exhibition <span class="site-version">| Version 8.2 · Guided exhibition</span></span><button class="secondary" id="home">Restart</button></header><main id="app" aria-live="polite"></main><footer>Educational simulation · No personal data collected or transmitted · Historical records and fictional scenarios identified separately.</footer><script>
 const sources={jones:['Sharanda Jones, Nation of Second Chances (first-person account)','https://www.nationofsecondchances.org/sharanda-jones/'],case:['The Washington Post (2015), From a first arrest to a life sentence','https://www.washingtonpost.com/sf/national/2015/07/15/from-a-first-arrest-to-a-life-sentence/'],mother:['Dallas Observer (2014), Cruel and usual punishment','https://www.dallasobserver.com/news/cruel-and-usual-punishment-6433240/'],police:['Stanford Open Policing Project, Findings','https://openpolicing.stanford.edu/findings/'],mil:['Mummolo (2018), Militarization fails to enhance police safety or reduce crime but may harm police reputation','https://doi.org/10.1073/pnas.1805161115'],fsa:['U.S. Sentencing Commission (2015), Impact of the Fair Sentencing Act of 2010','https://www.ussc.gov/research/congressional-reports/2015-report-congress-impact-fair-sentencing-act-2010'],sent:['U.S. Sentencing Commission (2023), Demographic differences in federal sentencing','https://www.ussc.gov/research/research-reports/2023-demographic-differences-federal-sentencing'],bail:['Dobbie & Yang (2021), The US pretrial system','https://doi.org/10.1257/jep.35.4.49'],death:['U.S. GAO (1990), Death penalty sentencing: Research indicates pattern of racial disparities','https://www.gao.gov/products/ggd-90-57'],prea:['PREA Resource Center, Prisons and jail standards','https://www.prearesourcecenter.org/implementation/prea-standards/prisons-and-jail-standards'],private:['DOJ Office of Inspector General (2016), Monitoring of contract prisons','https://oig.justice.gov/archives/reports/2016/e1606.pdf'],bls:['U.S. Bureau of Labor Statistics, 2025 annual averages, Table 11','https://www.bls.gov/cps/cpsaat11.htm'],bjs:['Bureau of Justice Statistics (2022), Local police departments personnel, 2020','https://bjs.ojp.gov/library/publications/local-police-departments-personnel-2020']};
 const rooms=['Policing','Courts','Corrections','Recruitment'];
 const cases=[
@@ -313,5 +330,32 @@ walkRoom=function(room){stopNarration();roomCleanup();galleryCleanup();activeRoo
 const photographicCaseRender=render;render=function(){photographicCaseRender();let old=app.querySelector('.desk-intro img');if(old){let wrap=document.createElement('div');wrap.innerHTML=photoFigure(photoSources[cases[idx].room+1]);old.replaceWith(wrap.firstElementChild);}let title=app.querySelector('.desk-role');if(title)title.style.fontFamily='system-ui';};
 const photographicArchive=archive;archive=function(fromIntro){photographicArchive(fromIntro);let root=app.querySelector('.apa-references');if(root)root.insertAdjacentHTML('afterend',photoBibliography());else app.insertAdjacentHTML('beforeend',photoBibliography());};
 
+
+// Context-sensitive wayfinding. The original case, audio and scoring handlers stay intact.
+function visitorCue(button,label,action){
+  button.type='button';button.className='visitor-guide visitor-pulse';
+  button.replaceChildren();const dot=document.createElement('span');dot.className='visitor-dot';dot.setAttribute('aria-hidden','true');
+  const text=document.createElement('span');text.className='visitor-guide-label';text.textContent=label;button.append(dot,text);button.onclick=action;
+}
+function visitorRefresh(){
+  const hero=app.querySelector('.entrance-copy');
+  if(hero&&!hero.querySelector('.visitor-guide')){const welcome=hero.querySelector('[data-play-narration="1"]');if(welcome){let b=document.createElement('button');visitorCue(b,'Click here to hear the welcome recording',()=>welcome.click());hero.append(b);const a=hero.querySelector('audio');a?.addEventListener('playing',()=>{b.classList.remove('visitor-pulse');b.querySelector('.visitor-guide-label').textContent='Welcome recording playing';});a?.addEventListener('pause',()=>{b.querySelector('.visitor-guide-label').textContent='Click here to continue listening';});a?.addEventListener('ended',()=>{b.querySelector('.visitor-guide-label').textContent='Click here to replay the welcome';});}}
+  app.querySelectorAll('.photo-pin').forEach(b=>{if(b.dataset.visitorReady)return;b.dataset.visitorReady='1';let label=b.querySelector('span:last-child');let copy=document.createElement('span');copy.className='pin-copy';let small=document.createElement('small');small.textContent='Click here to open';let name=document.createElement('span');name.textContent=label.textContent;copy.append(small,name);label.replaceWith(copy);if(!Number.isInteger(records[+b.dataset.stillFile]?.last))b.classList.add('visitor-pulse');});
+  const tabs=[...app.querySelectorAll('.file-tab[data-file]')];if(!tabs.length)return;
+  const view=deskViews[idx];if(!view)return;
+  const next=tabs.find(b=>!view.seen.has(+b.dataset.file));
+  tabs.forEach(b=>{b.classList.toggle('visitor-pulse',b===next);const dot=b.querySelector('.visitor-dot');if(b===next&&!dot){let d=document.createElement('span');d.className='visitor-dot';d.setAttribute('aria-hidden','true');b.prepend(d);}else if(b!==next&&dot)dot.remove();});
+  const intro=app.querySelector('.desk-intro > div');let guide=app.querySelector('#visitorCaseGuide');if(!guide&&intro){guide=document.createElement('button');guide.id='visitorCaseGuide';intro.append(guide);}
+  if(!guide)return;
+  const submit=app.querySelector('#next');const choices=app.querySelector('#choices');
+  if(next&&!phase){const name=exhibitFiles[idx][+next.dataset.file].name;visitorCue(guide,'Click here to open the '+name.toLowerCase(),()=>{next.click();app.querySelector('#artifact')?.scrollIntoView({block:'start'});});}
+  else if(selected===null){visitorCue(guide,phase?'Click here to reconsider your decision':'Click here to make your recommendation',()=>{choices?.scrollIntoView({block:'center'});choices?.querySelector('.choice:not(:disabled)')?.focus({preventScroll:true});});}
+  else{visitorCue(guide,phase?'Click here to save your decision':'Click here to reveal the next facts',()=>submit?.click());}
+  const title=app.querySelector('.desk-files h3');if(title)title.textContent=next?'Case records — choose the pulsing record next':'Case records — all reviewed';
+}
+const beaconIntro=intro;intro=function(){beaconIntro();visitorRefresh();};
+const beaconWalk=walkRoom;walkRoom=function(room){beaconWalk(room);visitorRefresh();};
+const beaconRender=render;render=function(){beaconRender();visitorRefresh();};
+app.addEventListener('click',e=>{if(e.target.closest('[data-file],.choice'))visitorRefresh();});
 document.getElementById('home').onclick=()=>{if(!records.length||window.confirm('Restart and clear your current decision record?')){roomCleanup();galleryCleanup();records=[];Object.keys(deskViews).forEach(k=>delete deskViews[k]);roomPositions={};galleryAngle=0;intro();focusHeading()}};intro();
 </script></body></html>
