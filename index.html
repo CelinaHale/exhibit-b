@@ -70,7 +70,63 @@ body:not(:has(.entrance-hero)) .case-pager button.active{color:#242321;text-deco
 @media(max-width:720px){body:not(:has(.entrance-hero)) .desk-intro,body:not(:has(.entrance-hero)) .desk-workspace{grid-template-columns:1fr}body:not(:has(.entrance-hero)) .desk-files{border-right:0;border-bottom:1px solid #d1cec5;padding:16px 0}body:not(:has(.entrance-hero)) .desk-paper{padding:25px 0}body:not(:has(.entrance-hero)) .room-banner{align-items:start;flex-direction:column}body:not(:has(.entrance-hero)) .track-line{flex-wrap:wrap}}
 html{scroll-padding-top:105px}body:not(:has(.entrance-hero)) .thresholds>div{background:transparent;border:0;border-top:1px solid #bdb8ae;padding:15px 0}body:not(:has(.entrance-hero)) .dispatch{background:#292f2d;border:0;border-radius:0;box-shadow:none}body:not(:has(.entrance-hero)) .case-pager button.active{background:transparent}
 </style>
-</head><body><header><strong>CJ 120 | PROJECT TWO</strong><span class="tag">Criminal justice · Interactive exhibition <span class="site-version">| Version 8 · Exhibition edition</span></span><button class="secondary" id="home">Restart</button></header><main id="app" aria-live="polite"></main><footer>Educational simulation · No personal data collected or transmitted · Historical records and fictional scenarios identified separately.</footer><script>
+<style>
+/* Version 8.1: open exhibition typography. No decorative rules or card frames. */
+body:not(:has(.entrance-hero)){color-scheme:light;--bg:#f7f5f0;--panel:transparent;--ink:#262421;--muted:#635e56;--gold:#714c34;--teal:#285b5b;--line:transparent;background:#f7f5f0}
+body:not(:has(.entrance-hero)) :is(header,footer,.room-banner,.panel,.desk-workspace,.desk-files,.desk-paper,.doc-header,.desk-decision,.desk-reveal,.desk-analysis>div,.narration-panel,.narration-track,.narration-notes,details,.record,.evidence-note,.stat,.split>div,.thresholds>div,.floor-console,.floor-button,.case-link,.photo-figure,.photo-stage,.photo-credit,.case-pager,.reportrow,.timeline>div,.step,.stamp,.grid,.desk-intro,.photo-directory,.photo-room-grid){border:0!important;box-shadow:none!important;border-radius:0!important}
+body:not(:has(.entrance-hero)) :is(.panel,.desk-workspace,.desk-files,.desk-paper,.desk-decision,.desk-reveal,.desk-analysis>div,.narration-panel,.narration-track,.narration-notes,.stat,.split>div,.thresholds>div,.floor-console,.floor-button,.case-link,.photo-figure,.photo-credit,.case-pager,.reportrow,.timeline>div,.step,.stamp){background:transparent!important}
+body:not(:has(.entrance-hero)) .desk-workspace{display:block;margin:clamp(35px,5vw,64px) 0; padding:0}
+body:not(:has(.entrance-hero)) .desk-files{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:clamp(15px,3vw,34px);row-gap:8px;padding:0;margin:0 0 22px}
+body:not(:has(.entrance-hero)) .desk-files h3{width:100%;margin:0 0 3px;font-size:12px;letter-spacing:.04em;text-transform:none;color:var(--muted);font-weight:500}
+body:not(:has(.entrance-hero)) .desk-files #readProgress{width:100%;margin:3px 0 0;color:var(--muted);font-size:12px}
+body:not(:has(.entrance-hero)) .file-tab,body:not(:has(.entrance-hero)) .file-tab[aria-pressed=true]{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:4px 0!important;margin:0!important;min-height:38px;display:inline-flex;width:auto;gap:6px;color:var(--muted);font-size:15px;line-height:1.5;white-space:normal}
+body:not(:has(.entrance-hero)) .file-tab[aria-pressed=true]{font-weight:700;color:var(--ink)}
+body:not(:has(.entrance-hero)) .file-tab:hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+body:not(:has(.entrance-hero)) .file-tab .record-index{display:none}
+body:not(:has(.entrance-hero)) .read-mark{color:var(--teal);font-size:12px;margin:0}
+body:not(:has(.entrance-hero)) .desk-paper{padding:0;min-height:0;max-width:850px}
+body:not(:has(.entrance-hero)) .doc-header{display:block;padding:0;margin:0 0 12px;font-size:11px;letter-spacing:.025em;text-transform:none;color:var(--muted)}
+body:not(:has(.entrance-hero)) .doc-header span+span{margin-left:12px}
+body:not(:has(.entrance-hero)) .desk-paper h3{margin:0 0 15px;max-width:30ch}
+body:not(:has(.entrance-hero)) .desk-paper p{max-width:64ch}
+body:not(:has(.entrance-hero)) :is(.doc-toggle,.case-pager,.scene-tools,.actions){gap:18px;align-items:center;margin:18px 0}
+body:not(:has(.entrance-hero)) :is(.doc-toggle button,.secondary,.case-pager button,.narration-play,.track-line button,.district button,[data-district],#playDispatch,#stopDispatch){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--gold)!important;padding:7px 0!important;min-height:40px;text-decoration:none;font-weight:550}
+body:not(:has(.entrance-hero)) :is(.doc-toggle button[aria-pressed=true],[data-district][aria-pressed=true],.case-pager button.active){font-weight:750;color:var(--ink)!important;text-decoration:none}
+body:not(:has(.entrance-hero)) :is(.doc-toggle button,.secondary,.case-pager button,.narration-play,.track-line button,[data-district]):hover{color:var(--ink)!important;text-decoration:underline;text-underline-offset:4px}
+body:not(:has(.entrance-hero)) .doc-toggle{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+body:not(:has(.entrance-hero)) .doc-toggle button[aria-pressed=true]::before,body:not(:has(.entrance-hero)) [data-district][aria-pressed=true]::before{content:'●';font-size:9px;vertical-align:2px;margin-right:7px;color:var(--gold)}
+body:not(:has(.entrance-hero)) .thresholds{display:flex;flex-wrap:wrap;gap:clamp(40px,9vw,115px);margin:20px 0}
+body:not(:has(.entrance-hero)) .thresholds>div{padding:0;min-width:120px;color:var(--muted);font-size:15px}
+body:not(:has(.entrance-hero)) .thresholds strong{font:400 clamp(40px,5vw,66px)/1.2 Georgia,serif;color:var(--ink);display:block;margin:6px 0}
+body:not(:has(.entrance-hero)) .narration-panel{margin:48px 0 30px;padding:0}
+body:not(:has(.entrance-hero)) .narration-track{padding:12px 0;max-width:850px}
+body:not(:has(.entrance-hero)) .narration-notes{padding:0;margin:4px 0 0}
+body:not(:has(.entrance-hero)) .narration-notes summary{padding:7px 0;text-decoration:none}
+body:not(:has(.entrance-hero)) .narration-notes summary:hover{text-decoration:underline}
+body:not(:has(.entrance-hero)) .track-line{align-items:baseline}
+body:not(:has(.entrance-hero)) .track-line button{min-width:0;flex:none}
+body:not(:has(.entrance-hero)) .choice,body:not(:has(.entrance-hero)) .choice[aria-pressed=true]{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;position:relative;padding:12px 0 12px 30px;text-align:left;max-width:76ch;min-height:44px;margin:0;line-height:1.55}
+body:not(:has(.entrance-hero)) .choice::before{content:'';position:absolute;left:2px;top:16px;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--muted)}
+body:not(:has(.entrance-hero)) .choice[aria-pressed=true]::before{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px #f7f5f0}
+body:not(:has(.entrance-hero)) .choice[aria-pressed=true]{font-weight:650;color:var(--ink)}
+body:not(:has(.entrance-hero)) .choice:disabled{opacity:.5;cursor:not-allowed}
+body:not(:has(.entrance-hero)) .choice:not(:disabled):hover{color:var(--gold)}
+body:not(:has(.entrance-hero)) .primary{border:0!important;border-radius:0!important;box-shadow:none!important;background:#34332e;color:#fff;min-height:44px}
+body:not(:has(.entrance-hero)) .desk-decision{margin:55px 0;padding:0}
+body:not(:has(.entrance-hero)) .desk-analysis>div{padding:0;margin:12px 0}
+body:not(:has(.entrance-hero)) .photo-pin{background:#242321e8;box-shadow:none;border:0;border-radius:0}
+body:not(:has(.entrance-hero)) :is(.floor-number,.room-documents .pin-number){background:transparent!important;border:0!important;color:var(--gold)!important;box-shadow:none!important}
+body:not(:has(.entrance-hero)) :is(.floor-button,.case-link){margin:0;padding:12px 0;min-height:44px}
+body:not(:has(.entrance-hero)) :is(.floor-button,.case-link):hover{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+body:not(:has(.entrance-hero)) .view-progress{display:none}
+body:not(:has(.entrance-hero)) .exhibit-label::before{display:none}
+body:not(:has(.entrance-hero)) .dispatch{background:transparent!important;color:var(--ink)!important;border:0!important;padding:0!important;box-shadow:none!important}
+body:not(:has(.entrance-hero)) .dispatch :is(p,small,span,strong){color:inherit}
+body:not(:has(.entrance-hero)) button:focus-visible{outline:2px solid var(--teal)!important;outline-offset:4px!important}
+@media(max-width:720px){body:not(:has(.entrance-hero)) .desk-files{gap:6px 18px}body:not(:has(.entrance-hero)) .desk-paper{padding:0}body:not(:has(.entrance-hero)) .track-line{flex-wrap:nowrap}body:not(:has(.entrance-hero)) .thresholds{gap:25px}}
+
+</style>
+</head><body><header><strong>CJ 120 | PROJECT TWO</strong><span class="tag">Criminal justice · Interactive exhibition <span class="site-version">| Version 8.1 · Exhibition edition</span></span><button class="secondary" id="home">Restart</button></header><main id="app" aria-live="polite"></main><footer>Educational simulation · No personal data collected or transmitted · Historical records and fictional scenarios identified separately.</footer><script>
 const sources={jones:['Sharanda Jones, Nation of Second Chances (first-person account)','https://www.nationofsecondchances.org/sharanda-jones/'],case:['The Washington Post (2015), From a first arrest to a life sentence','https://www.washingtonpost.com/sf/national/2015/07/15/from-a-first-arrest-to-a-life-sentence/'],mother:['Dallas Observer (2014), Cruel and usual punishment','https://www.dallasobserver.com/news/cruel-and-usual-punishment-6433240/'],police:['Stanford Open Policing Project, Findings','https://openpolicing.stanford.edu/findings/'],mil:['Mummolo (2018), Militarization fails to enhance police safety or reduce crime but may harm police reputation','https://doi.org/10.1073/pnas.1805161115'],fsa:['U.S. Sentencing Commission (2015), Impact of the Fair Sentencing Act of 2010','https://www.ussc.gov/research/congressional-reports/2015-report-congress-impact-fair-sentencing-act-2010'],sent:['U.S. Sentencing Commission (2023), Demographic differences in federal sentencing','https://www.ussc.gov/research/research-reports/2023-demographic-differences-federal-sentencing'],bail:['Dobbie & Yang (2021), The US pretrial system','https://doi.org/10.1257/jep.35.4.49'],death:['U.S. GAO (1990), Death penalty sentencing: Research indicates pattern of racial disparities','https://www.gao.gov/products/ggd-90-57'],prea:['PREA Resource Center, Prisons and jail standards','https://www.prearesourcecenter.org/implementation/prea-standards/prisons-and-jail-standards'],private:['DOJ Office of Inspector General (2016), Monitoring of contract prisons','https://oig.justice.gov/archives/reports/2016/e1606.pdf'],bls:['U.S. Bureau of Labor Statistics, 2025 annual averages, Table 11','https://www.bls.gov/cps/cpsaat11.htm'],bjs:['Bureau of Justice Statistics (2022), Local police departments personnel, 2020','https://bjs.ojp.gov/library/publications/local-police-departments-personnel-2020']};
 const rooms=['Policing','Courts','Corrections','Recruitment'];
 const cases=[
